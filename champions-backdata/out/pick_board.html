@@ -128,7 +128,10 @@ summary::marker{content:''}
 .ty.reset{color:var(--muted)}
 .types .ty{min-width:0;min-height:32px;gap:3px;padding:5px 4px;border-radius:7px;font-size:12px;white-space:nowrap}
 .types .dot{width:6px;height:6px;flex:none}
-.pool{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start;gap:6px;max-height:216px;max-height:clamp(176px,29svh,252px);overflow:auto;overscroll-behavior-y:contain;padding:4px 3px 8px;scrollbar-width:thin;contain:layout style}
+.pool{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start;gap:6px;max-height:216px;max-height:clamp(176px,29svh,252px);overflow:auto;padding:4px 3px 8px;scrollbar-width:auto;contain:layout style}
+.pool::-webkit-scrollbar{width:14px;height:14px}
+.pool::-webkit-scrollbar-track{background:var(--panel-soft);border-radius:8px}
+.pool::-webkit-scrollbar-thumb{min-height:48px;background:var(--control-line);border:3px solid var(--panel-soft);border-radius:8px}
 .pk{display:flex;align-items:center;gap:6px;min-width:0;min-height:54px;padding:9px 7px;border:1px solid var(--line);border-radius:10px;background:var(--panel-soft);text-align:left;font-size:13px;line-height:1.3}
 .pk .pn{display:flex;flex-direction:column;gap:3px;min-width:0;word-break:keep-all;overflow-wrap:anywhere}
 .pk .w{font-size:11.5px;color:var(--muted)}
@@ -277,6 +280,9 @@ code{font:12px/1.6 var(--mono);background:var(--chip);color:var(--ink);border-ra
 .jump-cta{flex:none;font-size:16px;font-weight:650;line-height:1}
 .toast{position:fixed;z-index:40;left:50%;bottom:calc(70px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);max-width:calc(100% - 32px);padding:11px 16px;border-radius:12px;background:var(--ink);color:var(--panel);font-size:13px;box-shadow:var(--shadow);pointer-events:none}
 @media(min-width:700px){.card-main{padding:13px 12px 7px}.who{font-size:21px}.heat{font-size:13px}.heat .c-me{width:136px}.heat thead th{padding:7px 4px;font-size:12px}.heat tbody th[scope=row]{font-size:13px}.heat td{height:44px}}
+@media(max-width:959px){
+  .pool,.me-editor .pool{max-height:360px;max-height:clamp(280px,52svh,520px)}
+}
 @media(min-width:960px){
   .wrap{padding:28px 24px 44px}
   .layout{grid-template-columns:minmax(340px,.86fr) minmax(0,1.14fr);grid-template-areas:'opponent results' 'editor results';grid-template-rows:auto 1fr;gap:18px;align-items:start}
@@ -304,6 +310,26 @@ code{font:12px/1.6 var(--mono);background:var(--chip);color:var(--ink);border-ra
   .heat thead th{font-size:10.5px}
   .heat tbody th[scope=row]{padding:6px 2px 6px 5px;font-size:11px}
 }
+.suggest{margin:10px 0 2px}
+.suggest-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;font-size:12.5px;font-weight:650;margin:0 0 6px}
+.suggest-head small{font-weight:400;font-size:11.5px;color:var(--muted)}
+.suggest-list{display:flex;flex-wrap:wrap;gap:6px}
+.pick-toggles{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.dmg th[scope='row']{font-size:12.5px;font-weight:600}
+.dmg .dmg-group th{background:var(--panel-soft);color:var(--ink);font-size:12.5px}
+.dmg .dmg-group small{color:var(--muted);font-weight:500;margin-left:4px}
+.dmg-cell b{display:block;font-weight:650;white-space:nowrap}
+.dmg-cell small{display:block;font-size:11.5px;color:var(--muted);line-height:1.35}
+.dmg-alternate{margin-top:.3rem;padding-top:.3rem;border-top:1px solid currentColor}
+.dmg-cell.k1{background:rgba(var(--heat-bad),.24)}
+.dmg-cell.k1 small,.dmg-cell.k1r small{color:var(--ink)}
+.dmg-cell.k1r{background:rgba(var(--heat-bad),.13)}
+.dmg-cell.k2{background:rgba(var(--heat-bad),.05)}
+.dmg-cell.imm{color:var(--muted)}
+.caution{color:var(--ink)}
+.caution b{color:var(--bad)}
+.opponent-set span{display:block}
+.opponent-set .muted{font-size:12px;color:var(--muted);margin-top:2px}
 @media(hover:hover){.btn:not(:disabled):hover,.slot-remove:hover{background:var(--chip)}.btn.primary:not(:disabled):hover{filter:brightness(1.06)}.pk:hover{border-color:var(--control-line)}.party-edit:hover{background:var(--panel-soft)}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.btn,.pk,.slot{transition:background-color .12s,border-color .12s}summary::after{transition:transform .12s}}
 </style>
@@ -314,7 +340,7 @@ code{font:12px/1.6 var(--mono);background:var(--chip);color:var(--ink);border-ra
   <header class='app-header'>
     <div class='brand'>
       <svg class='brand-mark' aria-hidden='true' viewBox='0 0 36 36' fill='none'><circle cx='18' cy='18' r='14' stroke='currentColor' stroke-width='2.5'/><path d='M4 18h28' stroke='currentColor' stroke-width='2.5'/><circle cx='18' cy='18' r='4.5' fill='var(--panel)' stroke='currentColor' stroke-width='2.5'/></svg>
-      <div><p class='eyebrow'>싱글 · 6마리 중 3마리</p><h1>챔피언스 선출 보드</h1></div>
+      <h1>챔피언스 선출 보드</h1>
     </div>
     <button class='btn theme-btn' id='theme' type='button' aria-label='색상 테마: 자동'><span class='theme-symbol' aria-hidden='true'>◐</span><span id='themeName'>자동</span></button>
     <p class='src' id='src'></p>
@@ -330,13 +356,14 @@ code{font:12px/1.6 var(--mono);background:var(--chip);color:var(--ink);border-ra
   <main class='layout'>
     <section class='panel opponent-panel' aria-labelledby='h-opp'>
       <div class='section-heading'>
-        <div class='section-title'><h2 id='h-opp'>상대 파티</h2><span class='badge num' id='slotCount'>0/6</span><span id='exTag' class='badge example' hidden>예시</span></div>
+        <div class='section-title'><h2 id='h-opp'>상대 파티</h2><span class='badge num' id='slotCount'>0/6</span></div>
         <div class='heading-actions'>
           <button class='btn quiet' id='clear' type='button'>다음 경기</button>
           <button class='btn quiet icon' id='share' type='button' aria-label='현재 파티 링크 복사' title='내 파티와 상대 파티 링크 복사'><svg aria-hidden='true' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='m10 13 4-4M8 16l-1 1a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0M13 17a4 4 0 0 0 6 0l4-4a4 4 0 0 0-6-6l-1 1' transform='translate(0 -1) scale(.95)'/></svg></button>
         </div>
       </div>
       <div class='slots' id='slots' role='group' aria-label='상대 파티 6칸'></div>
+      <div class='suggest' id='suggest' role='group' aria-label='같이 자주 나오는 포켓몬' hidden></div>
       <div class='search-field'>
         <label for='q' class='sr-only'>상대 포켓몬 이름 또는 타입 검색</label>
         <svg aria-hidden='true' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8'><circle cx='10.5' cy='10.5' r='6.5'/><path d='m16 16 4.5 4.5'/></svg>
@@ -346,23 +373,12 @@ code{font:12px/1.6 var(--mono);background:var(--chip);color:var(--ink);border-ra
         <details class='type-filter' id='typeFilter'>
           <summary>타입 필터 <span class='type-state' id='typeState'>전체</span></summary>
           <div class='types' id='types' role='group' aria-label='타입 필터, 최대 2개'></div>
-          <p class='hint'>2개까지 선택 · 두 타입 모두 포함</p>
         </details>
         <span class='count num' id='count' role='status' aria-live='polite'></span>
       </div>
       <p id='poolHelp' class='sr-only'>누르면 추가하거나 뺍니다. 최대 6마리이며 같은 종은 교체됩니다. 초성(예: ㅁㄹㅌ)으로도 찾습니다. 검색 후 Enter를 누르면 첫 후보를 추가합니다.</p>
       <div class='pool' id='pool' role='group' aria-label='상대 포켓몬 후보'></div>
       <p class='feedback' id='oppMsg' role='status' aria-live='polite'></p>
-      <details class='help' id='oppHelp'>
-        <summary>입력 방법·예시</summary>
-        <div class='help-body'>
-          <p>이름이나 타입으로 찾고 누르면 추가·해제합니다. Enter는 첫 후보를 추가합니다. 같은 종의 다른 폼은 기존 칸을 바꿉니다. 목록은 조우 비중 순입니다.</p>
-          <p>메가 후보는 상대 6마리로 자동 추정합니다. ×로 칸을 비울 수 있습니다.</p>
-          <p>타입 필터는 최대 2개입니다. 메가 형태의 타입도 포함하며, 두 개를 고르면 둘 다 가진 후보만 보입니다.</p>
-          <button class='btn' id='sample' type='button'>예시 파티 넣기</button>
-          <div id='opponentSets' hidden></div>
-        </div>
-      </details>
     </section>
 
     <section class='result-column' aria-labelledby='h-res'>
@@ -379,7 +395,6 @@ code{font:12px/1.6 var(--mono);background:var(--chip);color:var(--ink);border-ra
     <details class='panel me-editor' id='meEdit'>
       <summary class='editor-summary'><span>내 파티 편집</span><span class='detail-meta' id='meEditorState'>추천 파티</span></summary>
       <div class='details-content'>
-        <p class='hint'>누르면 추가·해제 · 같은 종은 교체 · 최대 6마리</p>
         <div class='tools'>
           <div class='search-field'>
             <label for='mq' class='sr-only'>내 포켓몬 이름, 도구 또는 타입 검색</label>
@@ -391,18 +406,9 @@ code{font:12px/1.6 var(--mono);background:var(--chip);color:var(--ink);border-ra
         <p class='feedback' id='meMsg' role='status' aria-live='polite'></p>
         <div class='pool' id='mpool' role='group' aria-label='내 파티 후보'></div>
         <details class='help' id='mySetDetails'><summary>현재 파티의 기술·능력치</summary><div id='mySets'></div></details>
-        <details class='help'>
-          <summary>파티·세트 계산 안내</summary>
-          <div class='help-body'>
-            <p>내 파티와 상대를 6마리씩 고르면 계산합니다. 후보는 모델이 찾은 종별 최적 세트이며 싱글 순위 순입니다. 같은 종은 지역·성별 폼을 포함해 한 마리만 넣을 수 있습니다.</p>
-            <p>스톤은 여러 마리가 들어도 됩니다. 둘 이상을 함께 내면 상대 3마리를 보고 유리한 한 마리만 메가진화하는 것으로 계산합니다.</p>
-            <p>직접 정한 기술·도구를 쓰려면 <code>python -m champions ui --party 내파티.txt</code>로 보드를 다시 만드세요.</p>
-          </div>
-        </details>
       </div>
     </details>
   </main>
-  <footer class='page-foot'>계산은 선택을 돕는 참고 자료입니다. 점수는 승률이 아니며, 실제 세트와 플레이에 따라 달라집니다.</footer>
 </div>
 <button class='jump' id='jump' type='button' hidden></button>
 <div class='toast' id='toast' role='status' aria-live='polite' hidden></div>
@@ -426,6 +432,309 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dots = ts => `<span class='dots' aria-hidden='true'>${(ts || []).map(t => `<span class='dot' style='background:${esc(TYPES.c[t] || '#888')}' title='${esc(TYPES.n[t] || t)}'></span>`).join('')}</span>`;
 const fmt = v => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(2);
+
+// ── 정확 피해 계산(champions/calc.py 와 같은 규칙 — tests/test_board_calc.py 가 Node 로 맞댄다) ──
+// 본가 9세대: 쇼다운 순서 · 4096 배율 · 단계마다 내림 · 난수 16개. 보드 장면 = 두 쪽 만피·랭크 0·상태이상 없음·벽 없음,
+// 날씨·필드는 등장 순서, 급소는 확정 급소 기술만, 쓰러진 동료 0.
+const CALC = DATA && DATA.calc ? DATA.calc : null;
+const CD_MOLD = new Set(['mold-breaker', 'teravolt', 'turboblaze']);
+const CD_UNBREAK = new Set(['prism-armor', 'shadow-shield', 'full-metal-body']);
+const CD_IMM = {levitate:'ground', eelevate:'ground', 'earth-eater':'ground', 'flash-fire':'fire', 'well-baked-body':'fire',
+  'water-absorb':'water', 'storm-drain':'water', 'dry-skin':'water', 'volt-absorb':'electric', 'lightning-rod':'electric',
+  'motor-drive':'electric', 'sap-sipper':'grass'};
+const CD_TRAIT_IMM = {bulletproof:'l', soundproof:'o', 'wind-rider':'w'};
+const CD_SKIN = {aerilate:'flying', pixilate:'fairy', refrigerate:'ice', galvanize:'electric', dragonize:'dragon'};
+const CD_BP = {'tough-claws':['c', 5325], 'iron-fist':['p', 4915], 'strong-jaw':['b', 6144], 'mega-launcher':['u', 6144],
+  sharpness:['s', 6144], 'punk-rock':['o', 5325]};
+const CD_TB = new Set(['electric|electric', 'grassy|grass', 'psychic|psychic']);
+const CD_WB = {sun:'fire', rain:'water', sand:'rock', snow:'ice'};
+const cdRound = x => { const f = Math.floor(x); return f + (x - f > 0.5 ? 1 : 0); };
+const cdMod = (v, m) => cdRound(v * m / 4096);
+const cdChain = ms => ms.reduce((c, m) => (c * m + 2048) >> 12, 4096);
+const cdEff = (t, defs) => defs.reduce((e, d) => e * (((CALC.se[t] || {})[d]) ?? 1), 1);
+function cdSide(cs, full = true){
+  const maxhp = cs.st[0];
+  return {st:cs.st, t:cs.t, ab:cs.ab, it:cs.it, hi:cs.hi, k:cs.k, mega:!!cs.mega, bl:cs.bl || null, maxhp, hp: full ? maxhp : maxhp - 1, air: cs.it === 'air-balloon'};
+}
+function cdField(a, d, entering = null){
+  const order = entering === a ? [d, a] : entering === d ? [a, d]
+    : [a, d].sort((x, y) => Number(x.mega) - Number(y.mega) || y.st[5] - x.st[5]);
+  const [first, last] = order;
+  return {weather: CALC.wx[last.ab] || CALC.wx[first.ab] || null, terrain: CALC.tx[last.ab] || CALC.tx[first.ab] || null,
+    aura: a.ab === 'fairy-aura' || d.ab === 'fairy-aura', nine: CALC.nine.includes(a.ab) || CALC.nine.includes(d.ab)};
+}
+const cdGround = s => s.it === 'iron-ball' || (!s.t.includes('flying') && s.ab !== 'levitate' && s.ab !== 'eelevate' && !s.air);
+function cdPower(a, d, key, F){
+  const m = CALC.mv[key]; let t = m[0], p = m[1];
+  const w = F.nine ? null : (a.ab === 'mega-sol' ? 'sun' : F.weather);
+  if (key === 'weather-ball'){ t = CD_WB[w] || 'normal'; p = w ? 100 : p; }
+  else if (key === 'terrain-pulse' && F.terrain && cdGround(a)){ t = CALC.tp[F.terrain] || t; p *= 2; }
+  else if (key === 'raging-bull') t = CALC.rbull[a.k] || t;
+  if (CALC.weight.includes(key)) p = CALC.wpow;
+  else if (key === 'gyro-ball') p = Math.min(150, Math.floor(25 * d.st[5] / Math.max(1, a.st[5])) + 1);
+  else if (key === 'electro-ball'){ const r = a.st[5] / Math.max(1, d.st[5]); p = r >= 4 ? 150 : r >= 3 ? 120 : r >= 2 ? 80 : r >= 1 ? 60 : 40; }
+  else if (key === 'hard-press') p = Math.max(1, Math.floor(100 * d.hp / d.maxhp));
+  else if (key === 'eruption' || key === 'water-spout' || key === 'dragon-energy') p = Math.max(1, Math.floor(150 * a.hp / a.maxhp));
+  else if (key === 'reversal' || key === 'flail'){ const r = Math.floor(48 * a.hp / a.maxhp); p = r < 2 ? 200 : r < 5 ? 150 : r < 10 ? 100 : r < 17 ? 80 : r < 33 ? 40 : 20; }
+  else if (key === 'stored-power' || key === 'power-trip') p = 20;
+  else if (key === 'last-respects' || key === 'rage-fist') p = 50;
+  return [p, t];
+}
+function cdRolls(a, d, key, F, first = true, child = false, power = null, gem = first){
+  const m = CALC.mv[key], mt = m[0], mc = m[2], fl = m[3];
+  const aab = a.ab, dab = (!CD_MOLD.has(aab) || CD_UNBREAK.has(d.ab)) ? d.ab : 'none';
+  const w = F.nine ? null : F.weather, wa = aab === 'mega-sol' ? 'sun' : w;
+  const zero = Array(16).fill(0);
+  if (fl.includes('f') || fl.includes('z')){
+    if (cdEff(mt, d.t) === 0) return zero;
+    return Array(16).fill(fl.includes('f') ? CALC.fixed[key] : Math.max(1, Math.floor(d.hp / 2)));
+  }
+  let [bp, t] = cdPower(a, d, key, F);
+  if (power !== null) bp = power;
+  let skin = false;
+  if (t === 'normal' && CD_SKIN[aab] && key !== 'weather-ball' && key !== 'terrain-pulse'){ t = CD_SKIN[aab]; skin = true; }
+  if (aab === 'liquid-voice' && fl.includes('o')) t = 'water';
+  let defs = d.t.filter(x => !(aab === 'scrappy' && (t === 'normal' || t === 'fighting') && x === 'ghost'));
+  if (t === 'ground' && d.it === 'iron-ball') defs = defs.filter(x => x !== 'flying');
+  let eff = cdEff(t, defs);
+  if (key === 'freeze-dry' && d.t.includes('water')) eff *= 4;
+  if (eff === 0 || (t === 'ground' && d.air && d.it !== 'iron-ball')) return zero;
+  if (CD_IMM[dab] === t && !(t === 'ground' && d.it === 'iron-ball')) return zero;
+  if (CD_TRAIT_IMM[dab] && fl.includes(CD_TRAIT_IMM[dab])) return zero;
+  const crit = fl.includes('k') && dab !== 'battle-armor' && dab !== 'shell-armor';
+  const contact = fl.includes('c') && aab !== 'long-reach';
+  const ms = [];
+  if (aab === 'technician' && bp <= 60) ms.push(6144);
+  if (skin) ms.push(4915);
+  const bt = CD_BP[aab];
+  if (bt && fl.includes(bt[0]) && (bt[0] !== 'c' || contact)) ms.push(bt[1]);
+  if (aab === 'reckless' && fl.includes('r')) ms.push(4915);
+  if (aab === 'sheer-force' && fl.includes('x')) ms.push(5325);
+  if (aab === 'sand-force' && w === 'sand' && (t === 'rock' || t === 'ground' || t === 'steel')) ms.push(5325);
+  if (aab === 'fire-mane' && t === 'fire') ms.push(6144);
+  if (aab === 'steely-spirit' && t === 'steel') ms.push(6144);
+  if (dab === 'dry-skin' && t === 'fire') ms.push(5120);
+  if (F.aura && t === 'fairy') ms.push(5448);
+  if (key === 'knock-off' && d.it && !CALC.stone.includes(d.it)) ms.push(6144);
+  if (key === 'acrobatics' && !a.hi) ms.push(8192);
+  if ((key === 'solar-beam' || key === 'solar-blade') && (wa === 'rain' || wa === 'sand' || wa === 'snow')) ms.push(2048);
+  if (key === 'expanding-force' && F.terrain === 'psychic' && cdGround(a)) ms.push(6144);
+  if (key === 'rising-voltage' && F.terrain === 'electric' && cdGround(d)) ms.push(8192);
+  const it = a.it;
+  if (it && CALC.ti[it] === t) ms.push(4915);
+  else if (it === 'muscle-band' && mc === 'p') ms.push(4505);
+  else if (it === 'wise-glasses' && mc === 's') ms.push(4505);
+  else if (it === 'normal-gem' && t === 'normal' && gem) ms.push(5325);
+  if (F.terrain && cdGround(a) && CD_TB.has(F.terrain + '|' + t)) ms.push(5325);
+  if (F.terrain === 'grassy' && (key === 'earthquake' || key === 'bulldoze') && cdGround(d)) ms.push(2048);
+  if (F.terrain === 'misty' && t === 'dragon' && cdGround(d)) ms.push(2048);
+  if (child) ms.push(1024);
+  bp = Math.max(1, cdMod(bp, cdChain(ms)));
+  let st, stat;
+  if (key === 'body-press'){ st = a.st[2]; stat = 'def'; }
+  else if (key === 'foul-play'){ st = d.st[1]; stat = 'atk'; }
+  else { const i = mc === 'p' ? 1 : 3; st = a.bl ? a.bl[i] : a.st[i]; stat = i === 1 ? 'atk' : 'spa'; }
+  const am = [];
+  if (stat === 'atk' && (aab === 'huge-power' || aab === 'pure-power')) am.push(8192);
+  if (stat === 'spa' && aab === 'solar-power' && w === 'sun') am.push(6144);
+  if (stat === 'def' && aab === 'fur-coat') am.push(8192);
+  if (aab === 'water-bubble' && t === 'water') am.push(8192);
+  if (dab === 'thick-fat' && (t === 'fire' || t === 'ice')) am.push(2048);
+  if ((dab === 'heatproof' || dab === 'water-bubble') && t === 'fire') am.push(2048);
+  if (dab === 'purifying-salt' && t === 'ghost') am.push(2048);
+  if (it === 'light-ball' && a.k === 'pikachu' && (stat === 'atk' || stat === 'spa')) am.push(8192);
+  let A = cdMod(st, cdChain(am));
+  if (aab === 'hustle' && stat === 'atk') A = cdMod(A, 6144);
+  const phys = mc === 'p' || fl.includes('d');
+  const dm = [];
+  if (phys && dab === 'fur-coat') dm.push(8192);
+  if (w === 'sand' && !phys && d.t.includes('rock')) dm.push(6144);
+  if (w === 'snow' && phys && d.t.includes('ice')) dm.push(6144);
+  const Dv = Math.max(1, cdMod(d.st[phys ? 2 : 4], cdChain(dm)));
+  let base = Math.floor(Math.floor(22 * bp * A / Dv) / 50) + 2;
+  let wm = 4096;
+  if (wa === 'sun') wm = t === 'fire' ? 6144 : t === 'water' ? 2048 : 4096;
+  else if (wa === 'rain') wm = t === 'water' ? 6144 : t === 'fire' ? 2048 : 4096;
+  if (wm !== 4096) base = cdMod(base, wm);
+  if (crit) base = Math.floor(base * 1.5);
+  const stab = a.t.includes(t) || aab === 'protean' || aab === 'libero';
+  const stabM = aab === 'adaptability' ? 8192 : 6144;
+  const rb = CALC.rb[d.it];
+  const out = [];
+  for (let r = 85; r <= 100; r++){
+    let x = Math.floor(base * r / 100);
+    if (stab) x = cdMod(x, stabM);
+    let e = eff;
+    while (e >= 2){ x *= 2; e /= 2; }
+    while (e <= 0.5){ x = Math.floor(x / 2); e *= 2; }
+    const fm = [];
+    if (first && (dab === 'multiscale' || dab === 'shadow-shield') && d.hp >= d.maxhp) fm.push(2048);
+    if ((dab === 'filter' || dab === 'solid-rock' || dab === 'prism-armor') && eff > 1) fm.push(3072);
+    if (dab === 'fluffy'){ if (contact) fm.push(2048); if (t === 'fire') fm.push(8192); }
+    if (dab === 'ice-scales' && mc === 's') fm.push(2048);
+    if (dab === 'punk-rock' && fl.includes('o')) fm.push(2048);
+    if (dab === 'aura-guard' && mc === 'p' && contact) fm.push(2048);
+    if (dab === 'grass-pelt' && t === 'grass') fm.push(2048);
+    if (aab === 'tinted-lens' && eff < 1) fm.push(8192);
+    if (aab === 'sniper' && crit) fm.push(6144);
+    if (it === 'life-orb') fm.push(5324);
+    else if (it === 'expert-belt' && eff > 1) fm.push(4915);
+    if (first && rb === t && (eff > 1 || rb === 'normal')) fm.push(2048);
+    if (fm.length) x = cdMod(x, cdChain(fm));
+    out.push(Math.max(1, x));
+  }
+  return out;
+}
+function cdDist(rs){ const d = new Map(); for (const r of rs) d.set(r, (d.get(r) || 0) + 1 / 16); return d; }
+function cdConv(a, b){ const o = new Map(); for (const [x, p] of a) for (const [y, q] of b) o.set(x + y, (o.get(x + y) || 0) + p * q); return o; }
+function cdAccuracy(a, d, key, F){
+  const m = CALC.mv[key], w = F.nine ? null : F.weather;
+  if (!m[6] || a.ab === 'no-guard' || d.ab === 'no-guard' || (key === 'blizzard' && w === 'snow')) return 1;
+  const thunder = key === 'thunder' || key === 'hurricane';
+  if (thunder && w === 'rain') return 1;
+  let acc = thunder && w === 'sun' ? 0.5 : m[6] / 100;
+  if (a.it === 'wide-lens') acc *= 1.1;
+  if (d.it === 'bright-powder') acc *= 0.9;
+  if (a.ab === 'compound-eyes') acc *= 1.3;
+  if (a.ab === 'hustle' && m[2] === 'p') acc *= 0.8;
+  if (!CD_MOLD.has(a.ab) && ((d.ab === 'snow-cloak' && w === 'snow') || (d.ab === 'sand-veil' && w === 'sand'))) acc *= 0.8;
+  return Math.min(1, acc);
+}
+function cdHits(a, key, F, d){
+  const m = CALC.mv[key], fl = m[3], lo = m[4], hi = m[5];
+  if (fl.includes('h') || key === 'population-bomb'){
+    const limit = key === 'population-bomb' ? 10 : 3, acc = cdAccuracy(a, d, key, F), o = new Map();
+    if (a.ab === 'skill-link' || acc === 1) return new Map([[limit, 1]]);
+    for (let n = 1; n <= limit; n++) o.set(n, (acc ** (n - 1)) * (n < limit ? 1 - acc : 1));
+    return o;
+  }
+  if (lo && hi && hi > 1) return (lo === hi || a.ab === 'skill-link') ? new Map([[hi, 1]]) : new Map([[2, .35], [3, .35], [4, .15], [5, .15]]);
+  return new Map([[1, 1]]);
+}
+function cdUse(a, d, key, F, first){
+  const m = CALC.mv[key];
+  let head = cdDist(cdRolls(a, d, key, F, first));
+  if (key === 'fickle-beam'){
+    for (const [x, p] of head) head.set(x, .7 * p);
+    for (const [x, p] of cdDist(cdRolls(a, d, key, F, first, false, m[1] * 2))) head.set(x, (head.get(x) || 0) + .3 * p);
+  }
+  if (head.size === 1 && head.has(0)) return head;
+  if (first && d.ab === 'disguise' && !CD_MOLD.has(a.ab)){
+    head = new Map([[Math.floor(d.maxhp / 8), 1]]);
+  } else if (first && (d.it === 'focus-sash' || (d.ab === 'sturdy' && !CD_MOLD.has(a.ab)))){
+    const cap = d.maxhp - 1, capped = new Map();
+    for (const [x, p] of head){
+      const y = Math.min(x, cap);
+      capped.set(y, (capped.get(y) || 0) + p);
+    }
+    head = capped;
+  }
+  let hs = cdHits(a, key, F, d);
+  const child = hs.size === 1 && hs.has(1) && a.ab === 'parental-bond' && !m[3].includes('f') && !m[3].includes('z');
+  if (child) hs = new Map([[2, 1]]);
+  if (hs.size === 1 && hs.has(1)) return head;
+  const rest = m[3].includes('h') ? null : cdDist(cdRolls(a, d, key, F, false, child, null, first));
+  const out = new Map();
+  let acc = head, done = 1;
+  for (const n of [...hs.keys()].sort((x, y) => x - y)){
+    while (done < n){
+      const hit = rest || cdDist(cdRolls(a, d, key, F, false, false, m[1] * (done + 1), first));
+      acc = cdConv(acc, hit);
+      done++;
+    }
+    for (const [x, p] of acc) out.set(x, (out.get(x) || 0) + p * hs.get(n));
+  }
+  return out;
+}
+function cdKo(first, later, hp, cap = false, maxN = 4){
+  let tot = new Map();
+  for (const [x, p] of first){ const v = cap ? Math.min(x, hp - 1) : x; tot.set(v, (tot.get(v) || 0) + p); }
+  const out = [];
+  let ko = 0;
+  for (let n = 1; n <= maxN; n++){
+    if (n > 1){
+      if (typeof later === 'function'){
+        const next = new Map();
+        for (const [x, p] of tot){
+          for (const [y, q] of later(hp - x)) next.set(x + y, (next.get(x + y) || 0) + p * q);
+        }
+        tot = next;
+      } else {
+        tot = cdConv(tot, later);
+      }
+    }
+    for (const [x, p] of tot){
+      if (x >= hp) ko += p;
+      if (x >= hp || p <= 0) tot.delete(x);
+    }
+    out.push(tot.size ? Math.min(1 - Number.EPSILON / 2, ko) : 1);
+  }
+  return out;
+}
+function cdPercent(p){
+  if (p === 1) return '100%';
+  if (p >= 0.995) return '<100%';
+  if (p > 0 && p < 0.0005) return '<0.1%';
+  return (p * 100).toFixed(p >= 0.01 ? 0 : 1) + '%';
+}
+function cdTag(ps){
+  for (let n = 1; n <= ps.length; n++){
+    const p = ps[n - 1];
+    if (p === 1) return `확정 ${n}타`;
+    if (p > 0) return `난수 ${n}타 ${cdPercent(p)}`;
+  }
+  return `${ps.length + 1}타 이상`;
+}
+function cdMean(d){ let s = 0; for (const [x, p] of d) s += x * p; return s; }
+// acs(공격 쪽 계산 세트)의 공격기마다 dcs 가 받는 피해 — champions/calc.py incoming 과 같다
+function cdIncoming(acs, dcs, entering = null){
+  const rows = [];
+  for (const key of acs.mv){
+    if (!CALC.mv[key]) continue;
+    const a = cdSide(acs), d = cdSide(dcs), F = cdField(a, d, entering === 'attacker' ? a : entering === 'defender' ? d : null);
+    const first = cdUse(a, d, key, F, true), acc = cdAccuracy(a, d, key, F);
+    const hp = d.maxhp, ks = [...first.keys()], mx = Math.max(...ks), mn = Math.min(...ks);
+    if (mx === 0){ rows.push({key, mn:0, mx:0, mean:0, hp, ps:[0, 0, 0, 0], p1:0, acc, note:'무효'}); continue; }
+    const mold = CD_MOLD.has(a.ab);
+    const note = d.ab === 'disguise' && !mold ? '탈' : d.it === 'focus-sash' || (d.ab === 'sturdy' && !mold) ? '띠·옹골참' : '';
+    if (key === 'knock-off' && !CALC.stone.includes(d.it)) d.it = null;
+    const atHp = remaining => cdUse(a, {...d, hp:remaining}, key, F, false);
+    const later = key === 'super-fang' || key === 'hard-press' ? atHp : atHp(hp - 1);
+    const ps = cdKo(first, later, hp);
+    rows.push({key, mn, mx, mean: cdMean(first), hp, ps, p1: ps[0] * acc, acc, note});
+  }
+  return rows;
+}
+// ── 정확 피해 계산 끝 ──
+// ── 팀 자동 완성(상위 구축 팀 — tests/measure_team_complete.py 의 '공동 비율') ──
+const TEAMS = (DATA && DATA.teams ? DATA.teams : []).map(t => t.filter(k => BY[k]));
+const TEAM_N = new Map(), TEAM_PAIR = new Map();
+TEAMS.forEach(t => t.forEach(x => {
+  TEAM_N.set(x, (TEAM_N.get(x) || 0) + 1);
+  const m = TEAM_PAIR.get(x) || new Map();
+  t.forEach(y => { if (y !== x) m.set(y, (m.get(y) || 0) + 1); });
+  TEAM_PAIR.set(x, m);
+}));
+// 넣은 종이 모두 든 팀이 10개 이상이면 그 팀들에서의 비율, 아니면 종마다 조건부 비율의 평균
+function suggestions(keys, n = 6){
+  const S = new Set(keys), spc = new Set(keys.map(k => BY[k].spc)), cand = new Map();
+  const joint = TEAMS.filter(t => keys.every(k => t.includes(k)));
+  let basis = 'avg';
+  if (joint.length >= 10){
+    basis = 'joint';
+    joint.forEach(t => t.forEach(k => { if (!S.has(k)) cand.set(k, (cand.get(k) || 0) + 1 / joint.length); }));
+  } else {
+    for (const s of keys){
+      const m = TEAM_PAIR.get(s), ns = TEAM_N.get(s) || 0;
+      if (!m || !ns) continue;
+      for (const [k, c] of m) if (!S.has(k)) cand.set(k, (cand.get(k) || 0) + c / ns / keys.length);
+    }
+  }
+  const list = [...cand].filter(([k]) => !spc.has(BY[k].spc)).sort((x, y) => y[1] - x[1] || (BY[y[0]].w || 0) - (BY[x[0]].w || 0)).slice(0, n);
+  return {basis, n: joint.length, list};
+}
+// ── 팀 자동 완성 끝 ──
+
 
 // ── 2인 영합 행렬 게임 (champions/game.py 와 같은 단체법) ──
 function solve(M){
@@ -666,6 +975,127 @@ function announce(text){
 }
 function scrollToEl(el){ if (el) el.scrollIntoView({block:'start', behavior:reducedMotion() ? 'auto' : 'smooth'}); }
 function captureFolds(el){ el.querySelectorAll('details[data-fold]').forEach(d => { foldState[d.dataset.fold] = d.open; }); }
+// ── 상대 예상 세트(B1)·우리 선출이 받는 상대 기술 예상 피해(B2)·주의(B3)·팀 자동 완성(B4) — 11-21 사용자 결정 ──
+let INC_PICK = null, INC_SIG = '', INC_ORDER = [];   // 예상 피해 표의 우리 포켓몬(로스터 번호) — null 이면 추천 선출
+const INC_CACHE = new Map();
+const calcReady = () => !!CALC && ME.length > 0 && ME.every(b => b.cs) && slots.every(s => BY[s.k].cs);
+function incPicks(order){
+  const ok = INC_PICK ? INC_PICK.map(ri => ME.findIndex(b => b.ri === ri)).filter(i => i >= 0) : [];
+  return ok.length ? ok : order.slice(0, 3);
+}
+function incCell(acs, dcs){
+  const key = JSON.stringify([acs, dcs]);
+  if (!INC_CACHE.has(key)){
+    if (INC_CACHE.size > 3000) INC_CACHE.clear();
+    const a = cdSide(acs), d = cdSide(dcs), lead = cdField(a, d), rows = cdIncoming(acs, dcs);
+    for (const [side, who, label] of [[a, 'attacker', '공격자'], [d, 'defender', '방어자']]){
+      const field = cdField(a, d, side);
+      if (lead.weather === field.weather && lead.terrain === field.terrain) continue;
+      const alt = cdIncoming(acs, dcs, who);
+      rows.forEach((r, i) => {
+        const tie = a.mega === d.mega && a.st[5] === d.st[5];
+        r.scene = tie ? `${label === '공격자' ? '방어자' : '공격자'} 특성 마지막` : '동시 선봉';
+        r.alternate = {...alt[i], scene: `${label} 특성 마지막`};
+      });
+    }
+    INC_CACHE.set(key, rows);
+  }
+  return INC_CACHE.get(key);
+}
+// 상대 칸의 형태: 메가 확률 30% 이상이면 메가형, 70% 이하면 기본형(둘 다면 둘 다 — 확률 표시)
+function slotForms(j, p){
+  const o = BY[slots[j].k], pm = o.mcs ? (p[j] || 0) : 0, out = [];
+  if (!o.mcs || pm <= 0.7) out.push({mega:false, fp:1 - pm, cs:o.cs, name:o.n});
+  if (o.mcs && pm >= 0.3) out.push({mega:true, fp:pm, cs:o.mcs, name:o.mn});
+  return out;
+}
+function incData(picks){
+  const p = megaProbs(), groups = [];
+  slots.forEach((s, j) => slotForms(j, p).forEach(f => {
+    const per = picks.map(i => incCell(f.cs, ME[i].cs));
+    const keys = per.length ? per[0].map(r => r.key) : [];
+    groups.push({j, f, rows: keys.map((key, mi) => ({key, cells: per.map(rs => rs[mi])}))});
+  }));
+  return groups;
+}
+const sevOf = c => c.note === '무효' ? 'imm' : c.p1 === 1 ? 'k1' : c.p1 > 0 ? 'k1r' : c.acc === 1 && c.ps[1] === 1 ? 'k2' : '';
+const pctOf = (x, hp) => Math.floor(x / hp * 100);
+function tagOf(c){
+  const tag = cdTag(c.ps) + (c.note ? ` (${c.note})` : '');
+  if (c.acc === 1) return tag;
+  return '첫 타 명중 시 ' + tag + (c.p1 > 0 ? ` · 1회 KO ${cdPercent(c.p1)}` : '');
+}
+function cellValue(c){
+  const scene = c.scene ? `<small>${esc(c.scene)}</small>` : '';
+  return scene + (c.note === '무효' ? '<b>무효</b>'
+    : `<b class='num'>${pctOf(c.mn, c.hp)}~${pctOf(c.mx, c.hp)}%</b><small>${esc(tagOf(c))}</small>`);
+}
+function cellHtml(c){
+  const alternate = c.alternate ? `<div class='dmg-alternate'>${cellValue(c.alternate)}</div>` : '';
+  return `<td class='dmg-cell ${sevOf(c)}'>${cellValue(c)}${alternate}</td>`;
+}
+function formLabel(f){
+  if (f.fp >= 0.995) return esc(f.name);
+  return `${esc(f.name)} <small>${f.mega ? '메가' : '메가 아님'} ${Math.round(f.fp * 100)}%</small>`;
+}
+function incomingFold(order){
+  if (!calcReady() || slots.length < 6) return '';
+  const picks = incPicks(order), groups = incData(picks), n = picks.length + 1;
+  const chips = ME.map((b, i) => `<button class='pk' type='button' data-ip='${i}' aria-pressed='${picks.includes(i)}'>${dots(b.t)}<span class='pn'><span>${esc(b.n)}</span></span></button>`).join('');
+  const head = `<tr><th scope='col'>상대 · 기술</th>${picks.map(i => `<th scope='col'>${esc(ME[i].n)}</th>`).join('')}</tr>`;
+  const body = groups.map(g => `<tr class='dmg-group'><th scope='rowgroup' colspan='${n}'>${formLabel(g.f)}</th></tr>`
+    + (g.rows.map(r => `<tr><th scope='row'>${esc(CALC.mv[r.key][7])}</th>${r.cells.map(cellHtml).join('')}</tr>`).join('') || `<tr><td colspan='${n}' class='muted'>공격기 없음</td></tr>`)).join('');
+  const html = `<div class='pick-toggles' role='group' aria-label='예상 피해를 볼 우리 포켓몬, 최대 3마리'>${chips}</div>`
+    + `<div class='table-scroll' tabindex='0' role='region' aria-label='상대 기술 예상 피해표'><table class='data-table dmg'><caption class='sr-only'>상대 기술이 우리 포켓몬에게 주는 피해 범위와 쓰러지기까지 횟수</caption><thead>${head}</thead><tbody>${body}</tbody></table></div>`
+    + `<p class='legend'>최대 HP 대비 피해 · 첫 타 명중·회복 없음 기준<br>빨강 확정 1타 · 주황 난수 1타 · 노랑 확정 2타</p>`;
+  return fold('incoming', '상대 기술 예상 피해', '우리 선출 기준', html, '', true);
+}
+function cautionNote(order, r){
+  if (!calcReady() || slots.length < 6) return '';
+  const picks = incPicks(order), groups = incData(picks);
+  const q = slots.map((_, j) => Math.min(1, 3 * ((r.freq || [])[j] || 0)));   // 상대가 그 칸을 낼 확률(빠른 계산)
+  const all = [];
+  groups.forEach(g => g.rows.forEach(row => row.cells.forEach((base, ci) => {
+    const c = base.alternate && base.alternate.p1 > base.p1 ? base.alternate : base;
+    if (c.note === '무효') return;
+    all.push({w: q[g.j] * g.f.fp * (c.p1 + 0.3 * c.ps[1] * c.acc ** 2), g, row, c, i: picks[ci]});
+  })));
+  all.sort((a, b) => b.w - a.w);
+  const ko = all.filter(x => x.w > 0 && x.c.p1 > 0).slice(0, 2);
+  const line = x => `${esc(x.g.f.name)} ${esc(CALC.mv[x.row.key][7])} → ${esc(ME[x.i].n)} ${pctOf(x.c.mn, x.c.hp)}~${pctOf(x.c.mx, x.c.hp)}% ${esc(tagOf(x.c))}${x.c.scene ? ` [${esc(x.c.scene)}]` : ''}`;
+  if (ko.length) return `<p class='decision-note caution'><b>주의</b> · ${ko.map(line).join(' / ')}</p>`;
+  return '';
+}
+function oppSetFold(){
+  if (slots.length < 6 || !slots.every(s => BY[s.k].sd)) return '';
+  const p = megaProbs();
+  const body = slots.map((s, j) => {
+    const o = BY[s.k], pm = o.mcs ? (p[j] || 0) : 0;
+    return `<div class='opponent-set'><b>${esc(o.n)}${o.mcs ? ` <small class='muted'>메가 ${Math.round(pm * 100)}%</small>` : ''}</b><span>${esc(o.sd)}</span>`
+      + (o.msd ? `<span>${esc(o.mn)} · ${esc(o.msd)}</span>` : '')
+      + (o.var && o.var.length ? `<span class='muted'>다른 형 · ${esc(o.var.map(([l, v]) => l + ' ' + v + '%').join(' · '))}</span>` : '') + `</div>`;
+  }).join('');
+  return fold('oppsets', '상대 예상 세트', '', body);
+}
+function toggleIncPick(i){
+  const cur = incPicks(INC_ORDER).slice(), k = cur.indexOf(i);
+  if (k >= 0){ if (cur.length > 1) cur.splice(k, 1); }
+  else { if (cur.length >= 3) cur.pop(); cur.push(i); }
+  INC_PICK = cur.map(x => ME[x].ri);
+  renderResult();
+  $(`#result [data-ip='${i}']`)?.focus({preventScroll:true});
+}
+function renderSuggest(){
+  const el = $('#suggest');
+  if (!el) return;
+  if (!TEAMS.length || !slots.length || slots.length >= 6){ el.hidden = true; el.innerHTML = ''; return; }
+  const s = suggestions(slots.map(x => x.k));
+  if (!s.list.length){ el.hidden = true; el.innerHTML = ''; return; }
+  const basis = s.basis === 'joint' ? `넣은 ${slots.length}마리가 모두 든 상위 구축 팀 ${s.n}개 중` : `상위 구축 ${TEAMS.length}팀 · 넣은 포켓몬마다 같이 나온 비율의 평균`;
+  el.innerHTML = `<p class='suggest-head'><span>같이 자주 나와요</span><small>${esc(basis)}</small></p><div class='suggest-list'>`
+    + s.list.map(([k, v]) => `<button class='pk' type='button' data-sk='${esc(k)}' aria-label='${esc(BY[k].n)} 추가, 같이 나온 비율 ${Math.round(v * 100)}%'>${dots(BY[k].t)}<span class='pn'><span>${esc(BY[k].n)}</span><span class='w'>${Math.round(v * 100)}%</span></span></button>`).join('') + `</div>`;
+  el.hidden = false;
+}
 function fold(key, title, meta, body, extra = '', initiallyOpen = false){
   const open = foldState[key] === undefined ? initiallyOpen : foldState[key];
   return `<details class='fold ${extra}' data-fold='${esc(key)}'${open ? ' open' : ''}><summary><span>${esc(title)}</span>${meta ? `<span class='detail-meta'>${esc(meta)}</span>` : ''}</summary><div class='fold-body'>${body}</div></details>`;
@@ -680,7 +1110,7 @@ function renderMeta(){
     nav.innerHTML = DATA.meta.tabs.map(t => `<a href='${esc(root ? t.root : t.file)}'${t.id === DATA.meta.tab ? ` aria-current='page'` : ''}>${esc(t.n)}</a>`).join('');
     nav.hidden = false;
   } else nav.hidden = true;
-  $('#src').textContent = `시즌 ${DATA.meta.season} · op.gg 수집 ${DATA.meta.date} · 1:1 시뮬${DATA.meta.lam ? ' + 실전 승패' : ''} · 3/6 선출 게임 균형` + (SERVER ? ` · 정밀 계산: 이 PC(${SERVER.date})` : '');
+  $('#src').textContent = `${DATA.meta.season} · ${DATA.meta.date}`;
 }
 function renderMine(){
   const state = `${ME.length}/6 · ${meIsDefault() ? '추천' : '직접 선택'}`;
@@ -712,7 +1142,7 @@ function renderSlots(){
   }
   $('#slots').innerHTML = h;
   $('#slotCount').textContent = `${slots.length}/6`;
-  $('#opponentSets').innerHTML = slots.map((s, j) => `<div class='opponent-set' id='oppSet${j}'><b>${esc(opponentName(j))}</b><span>${esc(BY[s.k].set)}</span></div>`).join('');
+  renderSuggest();
   if (oldFocus){
     const j = Math.max(0, Math.min(5, oldFocus.remove ?? oldFocus.slot));
     const target = oldFocus.remove !== undefined ? $(`#slots [data-rm='${j}']`) : $(`#slots [data-slot='${j}']`);
@@ -824,13 +1254,8 @@ function heatFold(r){
     + `<thead><tr><th scope='col' class='corner'>나 ＼ 상대</th>${slots.map((s, q) => `<th scope='col' title='${esc(BY[s.k].set)}'>${esc(opponentName(q))}</th>`).join('')}</tr></thead>`
     + group('빠른 계산 추천 3마리', r.pos.slice().sort((a, b) => a - b)) + group('나머지', ME.map((_, i) => i).filter(i => !r.pos.includes(i)))
     + `<tfoot><tr><th scope='row'>답 수</th>${answers.map(k => `<td class='${k <= 1 ? 'few' : ''}'>${k}</td>`).join('')}</tr></tfoot></table></div>`;
-  const body = table + `<div class='heat-scale' aria-hidden='true'><span>−1.0</span><i></i><span>+1.0</span></div><p class='legend'>칸 = 1:1 기대 상성 — +1.0 만피로 승리 · 0 비등 · −1.0 피해 없이 패배(초록 유리 · 빨강 불리, 진할수록 큼).<br>굵은 밑줄 = 그 상대에게 가장 좋은 내 포켓몬 · 답 수 = +.50 이상인 내 포켓몬 수(1 이하는 빨강) · 평균 = 상대 ${n}마리에 대한 평균. 상대 세트는 입력 도움말에서 확인할 수 있습니다.</p>`;
+  const body = table + `<div class='heat-scale' aria-hidden='true'><span>−1.0</span><i></i><span>+1.0</span></div><p class='legend'>초록 유리 · 빨강 불리 · 밑줄 최고 상성<br>답 수 = 상성 +.50 이상인 내 포켓몬 수</p>`;
   return fold('heat', '상성표', '나 → 상대 1:1', body);
-}
-function calculationHelp(r, c){
-  let body = `<p>빠른 계산은 1:1 상성을 모아 3:3 선출 게임을 풉니다. 추천은 한 조합을 고집할 때 보장값이 가장 높은 3마리이고, 선봉은 그 조합의 선봉 게임에서 비율이 가장 높은 포켓몬입니다. 총대장·성묘 등 마무리 후보는 가능한 한 선봉에서 뺍니다.</p><p>보장값과 게임 값은 순위·차이를 비교하는 점수이며 승률이 아닙니다. 상대 스톤 조합 ${r.nsc}가지를 ${r.nsc > 1 ? '상대만 아는 정보로 두고 계산합니다' : '반영합니다'}. 내 스톤 소지자가 둘 이상이면 배틀에서 한 마리만 메가진화합니다.</p>`;
-  if (c){ const x = c.res; body += `<p>정밀 계산 ${Math.round(x.sec)}초${x.cached ? ' · 저장된 결과' : ''} · 조합 쌍 블록 ${x.blocks} · 1:1 시뮬 ${Number(x.sims).toLocaleString()}회${x.nsc > 1 ? ` · 상대 스톤 조합 ${x.nsc}가지` : ''}.</p><p>3:3 순차 시뮬 + 선봉 턴 교체${x.pol ? ' + 전개 운영(양쪽 요원이 장판·벽 먼저, 하품·끌어내기 교체, 도발·앙코르 견제)' : ''}. 이 PC의 현재 엔진 코드로 계산하며 실전 신호는 반영하지 않습니다. 카드의 선봉 %는 전체 정밀 혼합 전략에서의 선봉 비율입니다. 유리한 상대와 상성표는 빠른 1:1 참고 값입니다.</p>`; }
-  return fold('method', '계산 기준·점수 안내', '참고용', body);
 }
 function getAnalysis(){
   const sig = preciseSig();
@@ -851,7 +1276,7 @@ function renderResult(){
   if (ME.length < 6 || slots.length < 6){
     const mine = ME.length < 6;
     $('#resultBadge').textContent = '입력 대기';
-    el.innerHTML = `<div class='empty-state'><div class='empty-icon num' aria-hidden='true'>${mine ? ME.length : slots.length}/6</div><h3>${mine ? '내 파티 6마리를 골라주세요' : '상대 6마리를 골라주세요'}</h3><p>${mine ? '경기 전에 내 파티를 준비합니다.' : `상대 ${6 - slots.length}마리를 더 고르면 추천합니다.`}</p><button class='btn primary' type='button' data-focus='${mine ? 'me' : 'opp'}'>${mine ? '내 파티 편집' : '상대 고르기'}</button></div>`;
+    el.innerHTML = `<div class='empty-state'><h3>${mine ? '내 파티 6마리 선택' : '상대 6마리 선택'}</h3><button class='btn primary' type='button' data-focus='${mine ? 'me' : 'opp'}'>${mine ? '내 파티 편집' : '상대 고르기'}</button></div>`;
     watchDecision(); updateJump(); return;
   }
   let r;
@@ -869,9 +1294,12 @@ function renderResult(){
   const compare = c ? fold('quick-reference', '빠른 계산 비교', '1:1 상성 기반', `<div class='order'>${renderCards(r.pos, r.lp, r.V, 'compare')}</div>`) : '';
   $('#resultBadge').textContent = c ? '정밀 · 이번 판' : '빠른 계산';
   const candidates = slots.filter(s => BY[s.k].pm !== undefined && BY[s.k].mv);
-  const megaNote = candidates.length === 1 ? `메가 예상 · ${esc(BY[candidates[0].k].n)} (유일 후보)` : candidates.length ? '메가 후보가 여러 마리여서 가능한 경우를 반영했습니다.' : '메가 후보 없음';
+  const megaNote = candidates.length === 1 ? `<p class='decision-note'>메가 예상 · ${esc(BY[candidates[0].k].n)}</p>` : '';
   const good = slots.map((_, j) => j).filter(j => r.V[order[0]][j] >= .3).map(opponentName);
-  el.innerHTML = `${fail}<div id='decisionCore'><p class='decision-note'>${megaNote}</p><div class='order' id='mainOrder'>${renderCards(order, lp, r.V, 'main')}</div><p class='decision-note'>선봉의 유리한 대면 · ${good.length ? esc(good.join(', ')) : '뚜렷한 상대 없음'} (1:1 기대 상성 +0.30 이상)</p></div>${preciseBlock()}${heatFold(r)}${compare}${calculationHelp(r, c)}`;
+  const isig = slots.map(s => s.k + s.mode).join(',');
+  if (isig !== INC_SIG){ INC_SIG = isig; INC_PICK = null; }      // 상대가 바뀌면 예상 피해 표는 다시 추천 3마리로
+  INC_ORDER = order;
+  el.innerHTML = `${fail}<div id='decisionCore'>${megaNote}<div class='order' id='mainOrder'>${renderCards(order, lp, r.V, 'main')}</div>${good.length ? `<p class='decision-note'>선봉 유리 · ${esc(good.join(', '))}</p>` : ''}${cautionNote(order, r)}</div>${preciseBlock()}${incomingFold(order)}${oppSetFold()}${heatFold(r)}${compare}`;
   resultReady = true;
   $('#jump').innerHTML = `<span class='jump-team'><span class='jump-lead'><small>${c ? '정밀 선봉' : '선봉'}</small>${esc(ME[order[0]].n)}</span><span class='jump-backup'>${order.slice(1).map(i => esc(ME[i].n)).join(' · ')}</span></span><span class='jump-cta' aria-hidden='true'>↓</span>`;
   $('#jump').setAttribute('aria-label', `추천 보기. 선봉 ${ME[order[0]].n}, 함께 선출 ${order.slice(1).map(i => ME[i].n).join(', ')}`);
@@ -905,21 +1333,20 @@ function preciseBlock(){
   const full = ME.length === 6 && slots.length === 6, okMe = ME.every(b => SERVER.ok.includes(b.ri));
   const sig = preciseSig(), c = PCACHE[sig], mine = BUSY && BUSY.sig === sig, other = BUSY && !mine;
   let body = '', act = '';
-  if (!full) body = `<p>내 파티·상대를 6마리씩 채우면 실행할 수 있습니다. 현재 ${ME.length}/6 · ${slots.length}/6</p>`;
+  if (!full) body = `<p>내 파티 ${ME.length}/6 · 상대 ${slots.length}/6</p>`;
   else if (!okMe) body = `<p class='error'>서버가 세트를 복원하지 못한 내 후보가 있습니다. 서버 창의 안내를 확인해주세요.</p>`;
   else if (mine){
-    body = `<p id='preciseStatus' role='status' tabindex='-1'>정밀 계산 중입니다. 약 1~수 분 걸립니다. 빠른 추천은 계속 사용할 수 있습니다.</p><div class='elapsed'>경과 <span class='num' id='pcSec'>${Math.round((Date.now() - BUSY.t0) / 1000)}</span>초</div>`;
+    body = `<p id='preciseStatus' role='status' tabindex='-1'>계산 중 · 약 1~수 분</p><div class='elapsed'>경과 <span class='num' id='pcSec'>${Math.round((Date.now() - BUSY.t0) / 1000)}</span>초</div>`;
     act = `<button class='btn' type='button' disabled>계산 중…</button>`;
   } else if (c && c.res){
-    body = `<p>위 추천은 정밀 혼합 전략에서 뽑았습니다. ${Math.round(c.res.sec)}초${c.res.cached ? ' · 저장된 결과' : ''}</p>`;
+    body = `<p>완료 · ${Math.round(c.res.sec)}초${c.res.cached ? ' · 저장된 결과' : ''}</p>`;
     act = `<button class='btn primary' type='button' data-pc='again'>다시 뽑기</button>`;
   } else {
-    body = c && c.err ? `<p class='error' role='alert'>${esc(c.err)}</p>` : `<p>3:3 순차 평가 + 선봉 턴 교체 · 약 1~수 분</p>`;
-    if (other) body += `<p>다른 계산이 끝나면 실행할 수 있습니다.</p>`;
+    body = c && c.err ? `<p class='error' role='alert'>${esc(c.err)}</p>` : `<p>약 1~수 분</p>`;
+    if (other) body += `<p>다른 계산 대기 중</p>`;
     act = `<button class='btn primary' type='button' data-pc='run'${other ? ' disabled' : ''}>${c && c.err ? '다시 시도' : '정밀 계산'}</button>`;
   }
-  const help = fold('precise-help', '정밀 계산에 포함되는 것', '이 PC에서 실행', `<p>선출+선봉 60전략 게임을 풉니다. 3:3 순차 시뮬에서 HP·상태를 이어받고 기절 교대를 반영합니다. 선봉 턴에 교체하면 들어오는 포켓몬이 원래 선봉을 노린 한 방을 맞습니다.</p><p>양쪽 전개 요원은 장판·벽을 먼저 깔고 하품·날려버리기로 교체시킵니다. 도발·앙코르 사용자는 상대 요원을 먼저 도발하거나 설치 직후 앙코르합니다. 서버를 <code>--no-policy</code>로 띄우면 이 운영을 제외합니다.</p><p>같은 파티와 상대의 계산은 재사용합니다. ‘다시 뽑기’는 재계산이 아니라 균형 비율에서 이번 판의 수를 새로 고릅니다.</p>`);
-  return `<div class='precise'><div class='precise-head'><h3>정밀 계산</h3>${act}</div>${body}${help}</div>`;
+  return `<div class='precise'><div class='precise-head'><h3>정밀 계산</h3>${act}</div>${body}</div>`;
 }
 async function runPrecise(){
   if (!SERVER || BUSY || ME.length !== 6 || slots.length !== 6 || !ME.every(b => SERVER.ok.includes(b.ri))) return;
@@ -937,6 +1364,8 @@ async function runPrecise(){
   } finally { clearInterval(tick); BUSY = null; renderResult(); renderRecord(); updateJump(); }
 }
 $('#result').addEventListener('click', e => {
+  const ip = e.target.closest('[data-ip]');
+  if (ip){ toggleIncPick(+ip.dataset.ip); return; }
   const f = e.target.closest('[data-focus]');
   if (f){ if (f.dataset.focus === 'me') openMe(); else { scrollToEl($('.opponent-panel')); $('#q').focus({preventScroll:true}); } return; }
   const b = e.target.closest('[data-pc]'); if (!b || b.disabled) return;
@@ -1157,16 +1586,17 @@ function toggle(k, addOnly = false){
   else if (same >= 0) slots.splice(same, 1, {k, mode:'auto'});
   else if (slots.length < 6) slots.push({k, mode:'auto'});
   else { $('#oppMsg').textContent = '6마리가 찼습니다. ×로 한 마리를 빼주세요.'; return false; }
-  $('#exTag').hidden = true; render(); return true;
+  render(); return true;
 }
 $('#openMe').addEventListener('click', openMe);
 $('#mpool').addEventListener('click', e => { const b = e.target.closest('[data-ri]'); if (b) toggleMe(+b.dataset.ri); });
 $('#mq').addEventListener('input', () => { clearTimeout(meSearchTimer); meSearchTimer = setTimeout(renderMePool, 70); });
 $('#meReset').addEventListener('click', () => { ME = DEFAULT_ME.map(i => ROSTER[i]); $('#meMsg').textContent = ''; render(); announce('추천 파티로 되돌렸습니다'); });
 $('#pool').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) toggle(b.dataset.k); });
+$('#suggest').addEventListener('click', e => { const b = e.target.closest('[data-sk]'); if (b && toggle(b.dataset.sk, true)) announce(BY[b.dataset.sk].n + ' 추가'); });
 $('#slots').addEventListener('click', e => {
   const rm = e.target.closest('[data-rm]');
-  if (rm){ slots.splice(+rm.dataset.rm, 1); $('#oppMsg').textContent = ''; $('#exTag').hidden = true; render(); return; }
+  if (rm){ slots.splice(+rm.dataset.rm, 1); $('#oppMsg').textContent = ''; render(); return; }
   const empty = e.target.closest('[data-empty]');
   if (empty){ $('#q').focus(); return; }
 });
@@ -1185,13 +1615,7 @@ $('#types').addEventListener('click', e => {
   else typeSel = [...typeSel, t].slice(-2);
   clearTimeout(oppSearchTimer); renderTypes(); renderPool();
 });
-$('#clear').addEventListener('click', () => { slots = []; $('#exTag').hidden = true; $('#oppMsg').textContent = ''; $('#q').value = ''; typeSel = []; renderTypes(); renderPool(); render(); $('#q').focus(); });
-function sample(){
-  const seen = new Set(); slots = [];
-  for (const o of OPPS){ if (seen.has(o.spc)) continue; seen.add(o.spc); slots.push({k:o.k, mode:'auto'}); if (slots.length === 6) break; }
-  $('#exTag').hidden = false; $('#oppMsg').textContent = ''; render();
-}
-$('#sample').addEventListener('click', sample);
+$('#clear').addEventListener('click', () => { slots = []; $('#oppMsg').textContent = ''; $('#q').value = ''; typeSel = []; renderTypes(); renderPool(); render(); $('#q').focus(); });
 $('#share').addEventListener('click', async () => {
   save(); const url = location.href;
   let ok = false; try { await navigator.clipboard.writeText(url); ok = true; } catch (e) {}
@@ -1210,7 +1634,7 @@ document.addEventListener('toggle', e => {
 window.addEventListener('hashchange', () => {
   const h = fromHash(), me = meFromHash();
   if (me !== null) ME = me;
-  if (h !== null){ slots = h; $('#exTag').hidden = true; }
+  if (h !== null) slots = h;
   if (h !== null || me !== null) render();
 });
 
